@@ -1,0 +1,11 @@
+.sf/
+.sfdx/
+node_modules/
+.DS_Store
+.claude/
+# Generated in the org when the agent is published
+force-app/main/default/aiAgents/
+force-app/main/default/aiAgentDefinitionVersions/
+# Contain the org admin's username and email
+force-app/main/default/networks/
+force-app/main/default/sites/

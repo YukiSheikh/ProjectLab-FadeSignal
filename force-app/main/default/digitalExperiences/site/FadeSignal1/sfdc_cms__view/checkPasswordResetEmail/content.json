@@ -1,0 +1,81 @@
+{
+  "type": "sfdc_cms__view",
+  "title": "Check Password",
+  "contentBody": {
+    "component": {
+      "children": [
+        {
+          "children": [
+            {
+              "attributes": {
+                "backgroundImageConfig": "",
+                "backgroundImageOverlay": "rgba(0,0,0,0)",
+                "componentSpacerSize": "",
+                "layoutDirectionDesktop": "row",
+                "layoutDirectionMobile": "column",
+                "layoutDirectionTablet": "column",
+                "maxContentWidth": "",
+                "sectionColumnGutterWidth": "",
+                "sectionConfig": "{\"UUID\":\"d6a2add7-07d0-478e-bff0-093569035ead\",\"columns\":[{\"UUID\":\"8c7e459f-732b-4794-9baa-164907a6fb30\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":null}]}",
+                "sectionMinHeight": "",
+                "sectionVerticalAlign": "flex-start"
+              },
+              "children": [
+                {
+                  "children": [
+                    {
+                      "attributes": {
+                        "imageInfos": "",
+                        "richTextValue": "<div style=\"text-align:center;padding:4rem 1.5rem\"><h1 style=\"font-size:1.75rem\">There is nothing to sign in to</h1><p>This is a view-only portfolio demo with sample data. <a href=\"/fadesignal/\">Go to the demo</a></p></div>"
+                      },
+                      "definition": "community_builder:htmlEditor",
+                      "id": "29969edc-4684-4016-ad49-8608004eac3f",
+                      "type": "component"
+                    }
+                  ],
+                  "id": "8c7e459f-732b-4794-9baa-164907a6fb30",
+                  "name": "col1",
+                  "title": "Column 1",
+                  "type": "region"
+                }
+              ],
+              "definition": "community_layout:section",
+              "id": "d6a2add7-07d0-478e-bff0-093569035ead",
+              "type": "component"
+            }
+          ],
+          "id": "61ab836a-9a5f-489a-a9ba-e1b66181ffcf",
+          "name": "content",
+          "title": "Content",
+          "type": "region"
+        },
+        {
+          "children": [
+            {
+              "attributes": {
+                "customHeadTags": "",
+                "description": "",
+                "pageTitle": "Check Password",
+                "recordId": "{!recordId}"
+              },
+              "definition": "community_builder:seoAssistant",
+              "id": "644b03ea-7bb5-4c62-9934-2cca1c8c756e",
+              "type": "component"
+            }
+          ],
+          "id": "85dfb1d6-00aa-4c1c-8d91-39aeeb9d1a9e",
+          "name": "sfdcHiddenRegion",
+          "title": "sfdcHiddenRegion",
+          "type": "region"
+        }
+      ],
+      "definition": "community_layout:sldsFlexibleLayout",
+      "id": "ed85ef9e-8793-4e42-9f92-b1237f45c833",
+      "type": "component"
+    },
+    "dataProviders": [],
+    "themeLayoutType": "Inner",
+    "viewType": "check-password"
+  },
+  "urlName": "check-password"
+}

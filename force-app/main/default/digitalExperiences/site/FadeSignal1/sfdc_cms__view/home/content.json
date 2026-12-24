@@ -1,0 +1,78 @@
+{
+  "type": "sfdc_cms__view",
+  "title": "Home",
+  "contentBody": {
+    "component": {
+      "children": [
+        {
+          "children": [
+            {
+              "attributes": {
+                "backgroundImageConfig": "",
+                "backgroundImageOverlay": "rgba(0,0,0,0)",
+                "componentSpacerSize": "",
+                "layoutDirectionDesktop": "row",
+                "layoutDirectionMobile": "column",
+                "layoutDirectionTablet": "column",
+                "maxContentWidth": "100%",
+                "sectionColumnGutterWidth": "",
+                "sectionConfig": "{\"UUID\":\"a3df3565-3ee4-4601-bdb6-f04a63228265\",\"columns\":[{\"UUID\":\"7b240714-da1f-45b3-a8f4-7fcef5f170af\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":null}]}",
+                "sectionMinHeight": "",
+                "sectionVerticalAlign": "flex-start"
+              },
+              "children": [
+                {
+                  "children": [
+                    {
+                      "attributes": {},
+                      "definition": "c:fadeShowcase",
+                      "id": "11aec405-7a0e-4eb8-927b-c7bf7761ec19",
+                      "type": "component"
+                    }
+                  ],
+                  "id": "7b240714-da1f-45b3-a8f4-7fcef5f170af",
+                  "name": "col1",
+                  "title": "Column 1",
+                  "type": "region"
+                }
+              ],
+              "definition": "community_layout:section",
+              "id": "a3df3565-3ee4-4601-bdb6-f04a63228265",
+              "type": "component"
+            }
+          ],
+          "id": "85a18131-fc0b-4718-9c5a-0b114a32094d",
+          "name": "content",
+          "title": "Content",
+          "type": "region"
+        },
+        {
+          "children": [
+            {
+              "attributes": {
+                "customHeadTags": "",
+                "description": "A working Salesforce and Agentforce prototype by Yuki Sheikh. Fictional company, sample data only.",
+                "pageTitle": "FadeSignal: spot customers who are quietly leaving",
+                "recordId": "{!recordId}"
+              },
+              "definition": "community_builder:seoAssistant",
+              "id": "9d8ceeeb-29e2-44a8-98b8-5c974f4d35d4",
+              "type": "component"
+            }
+          ],
+          "id": "94a3dd2b-f44a-4d88-b654-dee04a932a09",
+          "name": "sfdcHiddenRegion",
+          "title": "sfdcHiddenRegion",
+          "type": "region"
+        }
+      ],
+      "definition": "community_layout:sldsFlexibleLayout",
+      "id": "9a2e005f-1e36-4af3-8b30-9a73ece967fd",
+      "type": "component"
+    },
+    "dataProviders": [],
+    "themeLayoutType": "Inner",
+    "viewType": "home"
+  },
+  "urlName": "home"
+}

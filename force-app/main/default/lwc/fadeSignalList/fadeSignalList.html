@@ -1,0 +1,64 @@
+<template>
+    <lightning-card title="FadeSignal" icon-name="standard:sales_path">
+        <div slot="actions">
+            <lightning-button-icon icon-name="utility:refresh" alternative-text="Refresh" onclick={load}></lightning-button-icon>
+        </div>
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={loading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+            <template lwc:if={hasRows}>
+                <div class="summary">
+                    <div>
+                        <p class="headline">{headline}</p>
+                        <p class="sub">Ranked by revenue at risk. Volume 20%+ below normal for 3+ weeks.</p>
+                    </div>
+                    <div class="total">
+                        <span class="total-num">{totalRisk}</span>
+                        <span class="sub">a year at risk</span>
+                    </div>
+                </div>
+                <template for:each={rows} for:item="r">
+                    <div key={r.signalId} class="row">
+                        <div class="row-main">
+                            <span class="rank">{r.rank}</span>
+                            <div class="who">
+                                <a data-account={r.accountId} onclick={openAccount} class="acct">{r.accountName}</a>
+                                <p class="sub">{r.reason}</p>
+                                <span class={r.statusClass}>{r.status}</span>
+                            </div>
+                            <svg class="spark" viewBox="0 0 180 44" width="180" height="44" aria-hidden="true">
+                                <path d={r.basePath} class="spark-base"></path>
+                                <path d={r.linePath} class="spark-line"></path>
+                            </svg>
+                            <div class="nums">
+                                <span class="pct">{r.pctLabel}</span>
+                                <span class="sub">{r.weeksLabel}</span>
+                                <span class="risk">{r.riskLabel}/yr</span>
+                            </div>
+                        </div>
+                        <div class="actions">
+                            <lightning-button label={r.briefLabel} icon-name="utility:summary" data-id={r.signalId} onclick={toggleBrief}></lightning-button>
+                            <template lwc:if={r.isContacted}>
+                                <lightning-button label="Stabilized" data-id={r.signalId} data-status="Stabilized" onclick={mark}></lightning-button>
+                            </template>
+                            <template lwc:else>
+                                <lightning-button label="Mark contacted" variant="brand" data-id={r.signalId} data-status="Contacted" onclick={mark}></lightning-button>
+                            </template>
+                            <lightning-button label="Dismiss" data-id={r.signalId} data-status="Dismissed" onclick={mark}></lightning-button>
+                        </div>
+                        <template lwc:if={r.briefOpen}>
+                            <pre class="brief">{r.brief}</pre>
+                        </template>
+                    </div>
+                </template>
+            </template>
+            <template lwc:if={showEmpty}>
+                <p class="sub">No declining accounts right now.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

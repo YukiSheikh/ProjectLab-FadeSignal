@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>View</actionName>
+        <content>FadeSignal_Account_Page</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+    </actionOverrides>
+    <brand>
+        <headerColor>#12343B</headerColor>
+        <shouldOverrideOrgTheme>true</shouldOverrideOrgTheme>
+    </brand>
+    <description>Harborline Supply sales workspace (demo): the FadeSignal pilot for finding customers that are quietly ordering less, with a live pilot scorecard.</description>
+    <formFactors>Large</formFactors>
+    <label>FadeSignal</label>
+    <navType>Standard</navType>
+    <tabs>FadeSignal_Home</tabs>
+    <tabs>standard-Account</tabs>
+    <tabs>Fade_Signal__c</tabs>
+    <tabs>Order_Summary__c</tabs>
+    <tabs>standard-Opportunity</tabs>
+    <tabs>standard-Case</tabs>
+    <tabs>standard-Task</tabs>
+    <tabs>standard-report</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

@@ -1,0 +1,41 @@
+<template>
+    <div class="wrap">
+        <div class="head">
+            <div>
+                <p class="eyebrow">Harborline Supply · FadeSignal pilot</p>
+                <h1 class="title">Pilot scorecard</h1>
+            </div>
+            <p class="note">Demo data. Targets are example pilot goals.</p>
+        </div>
+        <template lwc:if={error}><p class="slds-text-color_error">{error}</p></template>
+        <template lwc:if={ready}>
+            <div class="tiles">
+                <div class="tile">
+                    <span class="label">Touched within 7 days</span>
+                    <span class={touchClass}>{touchPct}</span>
+                    <span class="ctx">Example target 70%</span>
+                </div>
+                <div class="tile">
+                    <span class="label">Average time to first touch</span>
+                    <span class="value good">{avgDays}</span>
+                    <span class="ctx">Example target under 14 days</span>
+                </div>
+                <div class="tile">
+                    <span class="label">Open revenue at risk</span>
+                    <span class="value bad">{openRisk}</span>
+                    <span class="ctx">{sc.openSignals} open signals · {sc.awaitingTouch} not yet contacted</span>
+                </div>
+                <div class="tile">
+                    <span class="label">Revenue kept (stabilized)</span>
+                    <span class="value good">{kept}</span>
+                    <span class="ctx">{sc.stabilized} accounts back to normal, per year</span>
+                </div>
+                <div class="tile">
+                    <span class="label">False alarms dismissed</span>
+                    <span class="value">{falseAlarm}</span>
+                    <span class="ctx">Example limit: under 30%</span>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

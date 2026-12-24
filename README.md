@@ -1,0 +1,92 @@
+# FadeSignal
+
+**Customers rarely say they are leaving. They just order a little less each week.** FadeSignal spots the change early and tells the seller who to call and why.
+
+A working prototype on Salesforce and Agentforce by Yuki Sheikh, built with AI-assisted development.
+
+> Harborline Supply is a fictional company and all data is made up. This is a portfolio prototype, not a product in use by customers.
+
+**[Live demo](https://orgfarm-aefc107314-dev-ed.develop.my.site.com/fadesignal/)** (no sign-in). Use the seller's app: see who to call, find out why, and mark what you did. Your clicks stay in your browser.
+
+![The FadeSignal public demo: scorecard, accounts to call and one account in detail](docs/hero.jpg)
+
+## The problem
+
+A wholesale distributor notices when a customer cancels. It does not notice one who slowly orders less, because no single week looks alarming.
+
+## Product decisions
+
+| Decision | Why |
+|---|---|
+| Compare each customer with itself | A small account that halves its orders matters. One company-wide threshold would miss it. |
+| Simple rules before machine learning | A seller can check the reason in seconds. Trust comes first. |
+| Put it where sellers already work | The signal is a task and a card on the account page, not another dashboard. |
+| AI drafts, people send | The assistant explains and drafts. It has no action that contacts a customer. |
+
+**Left out of the first version:** a churn prediction model, automatic messages to customers, and competitor pricing data.
+
+## The rule
+
+An account is flagged when its weekly orders stay **20% or more below its own 13-week normal for 3 or more weeks in a row**.
+
+- **Normal** is the average of the 13 weeks before the latest 3.
+- **Decline %** is `(1 − latest 3-week average ÷ normal) × 100`.
+- **Revenue at risk** is `(normal weekly revenue − latest 3-week average) × 52`.
+- Accounts with under 16 weeks of history are skipped.
+- An open signal is updated, never duplicated.
+
+![Alder Creek Builders after a visitor marks it contacted](docs/demo.jpg)
+
+## How it is built
+
+| Step | Piece | What it does |
+|---|---|---|
+| Detect | `FadeDetector` (Apex batch, schedulable) | Checks each account against its normal level and creates a `Fade_Signal__c` |
+| Assign | `Fade_Signal_Create_Seller_Task` (Flow) | Gives the account owner a high-priority task, due in 3 days |
+| Show | `fadeSignalList`, `fadeSignalCard`, `fadeScorecard` (LWC) | Ranked list, account page card, live scorecard |
+| Explain | `FadeSignal_Assistant` (Agentforce, Agent Script) | Lists accounts to call, explains a drop, drafts outreach |
+| Share | `fadeShowcase` (LWC) on an Experience Cloud site | A hands-on version of the seller's app for visitors |
+
+## Security
+
+- Seller-facing Apex runs `with sharing` and in user mode, so sellers and the assistant only see records they can already access.
+- Public visitors get access to one Apex class and no objects or fields. That class takes no input, reads only accounts marked as sample data, returns no record IDs and never writes.
+- `FadeSignalShowcaseTests` checks that other accounts never appear.
+
+## What testing the assistant caught
+
+Before publishing, a review of three drafts found two problems. Two of the three greeted the customer by the seller's name, and none of them ended with the "Draft only" reminder. The drafting rules only applied in one part of the assistant, so follow-up requests could skip them.
+
+The rules now apply to every reply, and the account facts say clearly who the seller is. In 8 test conversations after the fix, two per flagged account, all 8 drafts followed the rules.
+
+## How the public demo works
+
+- **Live from Salesforce:** accounts, order history, flags, tasks and the starting scorecard.
+- **Only in the visitor's browser:** marking an account contacted, stabilized or dismissed. `scorecard.js` replays those clicks using the same rules as the Apex scorecard.
+- **Recorded:** the assistant's answers, shown word for word. A public chat would store visitors' messages.
+
+## How I would launch it
+
+1. Test the rule against past lost customers: would it have caught them in time?
+2. Pilot with a small group of sellers and a comparison group.
+3. Tune the threshold if too many signals are false alarms.
+4. Expand only if flagged accounts recover more often than the comparison group.
+
+## Run it yourself
+
+You need the Salesforce CLI and an org with Agentforce and Digital Experiences turned on.
+
+```bash
+sf org login web --alias fadesignal
+sf project deploy start --source-dir force-app/main/default/objects --source-dir force-app/main/default/classes --target-org fadesignal
+sf agent publish authoring-bundle --api-name FadeSignal_Assistant --target-org fadesignal
+sf agent activate --api-name FadeSignal_Assistant --version 1 --target-org fadesignal
+sf project deploy start --source-dir force-app/main/default/lwc --source-dir force-app/main/default/tabs --source-dir force-app/main/default/flexipages --source-dir force-app/main/default/flows --source-dir force-app/main/default/applications --source-dir force-app/main/default/permissionsets --target-org fadesignal
+sf org assign permset --name FadeSignal_User --target-org fadesignal
+sf apex run --file scripts/seed-demo-data.apex --target-org fadesignal
+sf apex run test --test-level RunLocalTests --wait 10 --target-org fadesignal
+```
+
+Then open **App Launcher → FadeSignal**.
+
+The public page is in `digitalExperiences/site/FadeSignal1`. To use it, first create a site named `FadeSignal` from the Build Your Own (LWR) template, deploy that folder, and assign `FadeSignal_Public_Visitor` to the site's guest user.

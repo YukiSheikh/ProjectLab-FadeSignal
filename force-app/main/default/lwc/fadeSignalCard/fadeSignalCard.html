@@ -1,0 +1,34 @@
+<template>
+    <lightning-card title={title} icon-name="standard:sales_path">
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={loading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+            <template lwc:if={hasSignal}>
+                <div class="stats">
+                    <div><span class="big bad">{pctLabel}</span><span class="sub">vs. normal, {view.weeksDeclining} weeks</span></div>
+                    <div><span class="big">{riskLabel}</span><span class="sub">a year at risk</span></div>
+                    <div><span class="big">{view.status}</span><span class="sub">status</span></div>
+                </div>
+                <p class="sub reason">{view.reason}</p>
+            </template>
+            <template lwc:if={hasTrend}>
+                <svg class="chart" viewBox="0 0 400 90" preserveAspectRatio="none" aria-label="Weekly order volume, last 16 weeks">
+                    <path d={basePath} class="base"></path>
+                    <path d={linePath} class={lineClass}></path>
+                </svg>
+                <p class="legend"><span class="key key-line"></span>Weekly orders (16 weeks) <span class="key key-base"></span>Normal level</p>
+            </template>
+            <template lwc:if={hasSignal}>
+                <div class="actions">
+                    <lightning-button label="Show brief" icon-name="utility:summary" onclick={showBrief}></lightning-button>
+                    <lightning-button label="Mark contacted" variant="brand" data-status="Contacted" onclick={mark}></lightning-button>
+                    <lightning-button label="Dismiss" data-status="Dismissed" onclick={mark}></lightning-button>
+                </div>
+                <template lwc:if={brief}>
+                    <pre class="brief">{brief}</pre>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

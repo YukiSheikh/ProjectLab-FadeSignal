@@ -1,0 +1,81 @@
+{
+  "type": "sfdc_cms__view",
+  "title": "Login",
+  "contentBody": {
+    "component": {
+      "children": [
+        {
+          "children": [
+            {
+              "attributes": {
+                "backgroundImageConfig": "",
+                "backgroundImageOverlay": "rgba(0,0,0,0)",
+                "componentSpacerSize": "",
+                "layoutDirectionDesktop": "row",
+                "layoutDirectionMobile": "column",
+                "layoutDirectionTablet": "column",
+                "maxContentWidth": "",
+                "sectionColumnGutterWidth": "",
+                "sectionConfig": "{\"UUID\":\"b7dc546b-7693-4612-b12d-7c16fc11c1e1\",\"columns\":[{\"UUID\":\"9db66b45-d20d-42bd-9a6c-762df820c1a5\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":null}]}",
+                "sectionMinHeight": "",
+                "sectionVerticalAlign": "flex-start"
+              },
+              "children": [
+                {
+                  "children": [
+                    {
+                      "attributes": {
+                        "imageInfos": "",
+                        "richTextValue": "<div style=\"text-align:center;padding:4rem 1.5rem\"><h1 style=\"font-size:1.75rem\">There is nothing to sign in to</h1><p>This is a view-only portfolio demo with sample data. <a href=\"/fadesignal/\">Go to the demo</a></p></div>"
+                      },
+                      "definition": "community_builder:htmlEditor",
+                      "id": "390d6568-0a0a-4f2d-b6db-220f0ff18b58",
+                      "type": "component"
+                    }
+                  ],
+                  "id": "9db66b45-d20d-42bd-9a6c-762df820c1a5",
+                  "name": "col1",
+                  "title": "Column 1",
+                  "type": "region"
+                }
+              ],
+              "definition": "community_layout:section",
+              "id": "b7dc546b-7693-4612-b12d-7c16fc11c1e1",
+              "type": "component"
+            }
+          ],
+          "id": "e3ae1769-3a30-4ae7-909f-8b6c7ba3b457",
+          "name": "content",
+          "title": "Content",
+          "type": "region"
+        },
+        {
+          "children": [
+            {
+              "attributes": {
+                "customHeadTags": "",
+                "description": "",
+                "pageTitle": "Login",
+                "recordId": "{!recordId}"
+              },
+              "definition": "community_builder:seoAssistant",
+              "id": "8d8c2867-a6ba-4e6e-b1ef-44e3d18d3bad",
+              "type": "component"
+            }
+          ],
+          "id": "2fbdc012-5786-417a-9816-9edd23c137d5",
+          "name": "sfdcHiddenRegion",
+          "title": "sfdcHiddenRegion",
+          "type": "region"
+        }
+      ],
+      "definition": "community_layout:sldsFlexibleLayout",
+      "id": "fb4a55ac-9389-4b07-8237-ea7fce7ab15f",
+      "type": "component"
+    },
+    "dataProviders": [],
+    "themeLayoutType": "Inner",
+    "viewType": "login-main"
+  },
+  "urlName": "login"
+}

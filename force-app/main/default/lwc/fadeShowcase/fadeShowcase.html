@@ -1,0 +1,123 @@
+<template>
+    <div class="page">
+        <header class="top">
+            <div class="inner">
+                <div class="brand">
+                    <h1>FadeSignal</h1>
+                    <p class="byline">Yuki Sheikh Product Lab</p>
+                </div>
+                <p class="lede">You sell for Harborline Supply. These customers have not complained or cancelled. They are just ordering less. See who to call, find out why, and mark what you did.</p>
+                <p class="notice">Working prototype with a fictional company and made-up data. Your clicks stay in this browser and nothing is saved.</p>
+            </div>
+        </header>
+
+        <main class="inner">
+            <template lwc:if={loading}><p class="state" role="status">Loading accounts from Salesforce…</p></template>
+            <template lwc:if={error}><p class="state" role="alert">The accounts did not load. Refresh the page to try again.</p></template>
+
+            <template lwc:if={data}>
+                <section aria-label="Scorecard">
+                    <dl class="metrics">
+                        <template for:each={metrics} for:item="m">
+                            <div key={m.key}>
+                                <dt>{m.label}</dt>
+                                <dd class="value">{m.value}</dd>
+                                <dd class="note">{m.note}</dd>
+                            </div>
+                        </template>
+                    </dl>
+                </section>
+
+                <div class="work">
+                    <nav aria-label="Accounts">
+                        <h2>{callHeading}</h2>
+                        <ul class="list">
+                            <template for:each={flagged} for:item="a">
+                                <li key={a.name}>
+                                    <button type="button" class={a.rowClass} data-name={a.name} aria-pressed={a.pressed} onclick={select}>
+                                        <span class="row-line"><span class="row-name">{a.name}</span><span class="drop">{a.drop}</span></span>
+                                        <span class="row-line"><span class="sub">{a.risk}</span><span class={a.pillClass}>{a.status}</span></span>
+                                    </button>
+                                </li>
+                            </template>
+                        </ul>
+                        <h2 class="second">Checked, not flagged</h2>
+                        <ul class="list">
+                            <template for:each={quiet} for:item="a">
+                                <li key={a.name}>
+                                    <button type="button" class={a.rowClass} data-name={a.name} aria-pressed={a.pressed} onclick={select}>{a.name}</button>
+                                </li>
+                            </template>
+                        </ul>
+                        <template lwc:if={hasChanges}>
+                            <button type="button" class="link" onclick={reset}>Reset the demo</button>
+                        </template>
+                    </nav>
+
+                    <template lwc:if={detail}>
+                        <article class="detail">
+                            <div class="detail-head">
+                                <h2>{detail.name}</h2>
+                                <template lwc:if={detail.flagged}><span class={detail.pillClass}>{detail.status}</span></template>
+                            </div>
+                            <p class="verdict">{detail.verdict}</p>
+
+                            <svg viewBox="0 0 600 180" role="img" aria-label={detail.chartLabel}>
+                                <path d={detail.base} class="base"></path>
+                                <path d={detail.line} class={detail.lineClass}></path>
+                            </svg>
+                            <p class="sub">{detail.caption}</p>
+
+                            <template lwc:if={detail.flagged}>
+                                <div class="actions">
+                                    <template lwc:if={detail.canContact}><button type="button" class="primary" data-status="Contacted" onclick={mark}>Mark contacted</button></template>
+                                    <template lwc:if={detail.canStabilize}><button type="button" class="primary" data-status="Stabilized" onclick={mark}>Mark stabilized</button></template>
+                                    <template lwc:if={detail.canDismiss}><button type="button" class="secondary" data-status="Dismissed" onclick={mark}>Dismiss</button></template>
+                                    <template lwc:if={detail.changed}><button type="button" class="link" onclick={undo}>Undo</button></template>
+                                </div>
+                            </template>
+                            <p class="message" role="status">{message}</p>
+
+                            <template lwc:if={detail.hasContext}>
+                                <h3>Before you call</h3>
+                                <ul class="context">
+                                    <template for:each={detail.context} for:item="c"><li key={c.key}>{c.text}</li></template>
+                                </ul>
+                            </template>
+
+                            <template lwc:if={detail.task}>
+                                <h3>Your task</h3>
+                                <p>{detail.task.subject}</p>
+                                <p class="sub">{detail.task.meta}. Created automatically when the account was flagged.</p>
+                            </template>
+
+                            <template lwc:if={detail.questions}>
+                                <h3>Ask the assistant</h3>
+                                <p class="sub">Real answers from the Agentforce assistant, recorded on {recordedOn}. This is not a live chat.</p>
+                                <div class="asks" role="group" aria-label="Recorded questions">
+                                    <template for:each={detail.questions} for:item="q">
+                                        <button key={q.key} type="button" class={q.buttonClass} data-key={q.key} aria-pressed={q.pressed} onclick={ask}>{q.question}</button>
+                                    </template>
+                                </div>
+                                <p class="answer" aria-live="polite">{detail.answer}</p>
+                            </template>
+                        </article>
+                    </template>
+                </div>
+
+                <section class="about">
+                    <h2>What is real here</h2>
+                    <dl>
+                        <div><dt>Live from Salesforce</dt><dd>The accounts, order history, flags, tasks and starting scorecard. The data is a sample from {asOf}.</dd></div>
+                        <div><dt>Only in your browser</dt><dd>Marking an account contacted, stabilized or dismissed. In the seller's app, the same buttons update Salesforce.</dd></div>
+                        <div><dt>The rule</dt><dd>An account is flagged when orders stay 20% or more below its own 13-week normal for 3 weeks in a row.</dd></div>
+                    </dl>
+                </section>
+            </template>
+        </main>
+
+        <footer>
+            <div class="inner"><p>Designed and built by Yuki Sheikh with AI-assisted development, using Apex, Flow, Lightning web components, Agentforce and Experience Cloud.</p></div>
+        </footer>
+    </div>
+</template>

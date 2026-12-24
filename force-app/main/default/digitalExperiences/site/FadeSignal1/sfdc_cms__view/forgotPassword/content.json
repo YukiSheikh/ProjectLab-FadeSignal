@@ -1,0 +1,81 @@
+{
+  "type": "sfdc_cms__view",
+  "title": "Forgot Password",
+  "contentBody": {
+    "component": {
+      "children": [
+        {
+          "children": [
+            {
+              "attributes": {
+                "backgroundImageConfig": "",
+                "backgroundImageOverlay": "rgba(0,0,0,0)",
+                "componentSpacerSize": "",
+                "layoutDirectionDesktop": "row",
+                "layoutDirectionMobile": "column",
+                "layoutDirectionTablet": "column",
+                "maxContentWidth": "",
+                "sectionColumnGutterWidth": "",
+                "sectionConfig": "{\"UUID\":\"85d14d14-b1fb-4106-9927-5b82e88991fc\",\"columns\":[{\"UUID\":\"7611eba4-c0e5-4c14-a412-b6d4fcd65fd9\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":null}]}",
+                "sectionMinHeight": "",
+                "sectionVerticalAlign": "flex-start"
+              },
+              "children": [
+                {
+                  "children": [
+                    {
+                      "attributes": {
+                        "imageInfos": "",
+                        "richTextValue": "<div style=\"text-align:center;padding:4rem 1.5rem\"><h1 style=\"font-size:1.75rem\">There is nothing to sign in to</h1><p>This is a view-only portfolio demo with sample data. <a href=\"/fadesignal/\">Go to the demo</a></p></div>"
+                      },
+                      "definition": "community_builder:htmlEditor",
+                      "id": "a0262e21-4d72-49d9-9f0c-f99ed910f1f9",
+                      "type": "component"
+                    }
+                  ],
+                  "id": "7611eba4-c0e5-4c14-a412-b6d4fcd65fd9",
+                  "name": "col1",
+                  "title": "Column 1",
+                  "type": "region"
+                }
+              ],
+              "definition": "community_layout:section",
+              "id": "85d14d14-b1fb-4106-9927-5b82e88991fc",
+              "type": "component"
+            }
+          ],
+          "id": "811621f5-aa32-4258-8b55-653f401d96ae",
+          "name": "content",
+          "title": "Content",
+          "type": "region"
+        },
+        {
+          "children": [
+            {
+              "attributes": {
+                "customHeadTags": "",
+                "description": "",
+                "pageTitle": "Forgot Password",
+                "recordId": "{!recordId}"
+              },
+              "definition": "community_builder:seoAssistant",
+              "id": "a184dbc8-2e90-40b4-9e90-551c56ea122c",
+              "type": "component"
+            }
+          ],
+          "id": "fcde4134-c43d-4e88-8e54-1ede87cc12ce",
+          "name": "sfdcHiddenRegion",
+          "title": "sfdcHiddenRegion",
+          "type": "region"
+        }
+      ],
+      "definition": "community_layout:sldsFlexibleLayout",
+      "id": "aa8e03e6-fb6e-410f-b935-630612401bc1",
+      "type": "component"
+    },
+    "dataProviders": [],
+    "themeLayoutType": "Inner",
+    "viewType": "forgot-password"
+  },
+  "urlName": "forgot-password"
+}
