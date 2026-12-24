@@ -1,0 +1,74 @@
+<template>
+    <article>
+        <h2>README: the story behind FadeSignal</h2>
+        <p class="lead"><strong>Customers rarely say they are leaving. They just order a little less each week.</strong> FadeSignal spots the change early and tells the seller who to call and why.</p>
+        <p>A working prototype on Salesforce and Agentforce by Yuki Sheikh, built with AI-assisted development.</p>
+        <p>Harborline Supply is a fictional company and all data is made up. This is a portfolio prototype, not a product in use by customers.</p>
+
+        <h3>The problem</h3>
+        <p>A wholesale distributor notices when a customer cancels. It does not notice one who slowly orders less, because no single week looks alarming.</p>
+
+        <h3>Product decisions</h3>
+        <table>
+            <thead><tr><th scope="col">Decision</th><th scope="col">Why</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Compare each customer with itself</th><td>A small account that halves its orders matters. One company-wide threshold would miss it.</td></tr>
+                <tr><th scope="row">Simple rules before machine learning</th><td>A seller can check the reason in seconds. Trust comes first.</td></tr>
+                <tr><th scope="row">Put it where sellers already work</th><td>The signal is a task and a card on the account page, not another dashboard.</td></tr>
+                <tr><th scope="row">AI drafts, people send</th><td>The assistant explains and drafts. It has no action that contacts a customer.</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Left out of the first version:</strong> a churn prediction model, automatic messages to customers, and competitor pricing data.</p>
+
+        <h3>The rule</h3>
+        <p>An account is flagged when its weekly orders stay <strong>20% or more below its own 13-week normal for 3 or more weeks in a row</strong>.</p>
+        <ul>
+            <li><strong>Normal</strong> is the average of the 13 weeks before the latest 3.</li>
+            <li><strong>Decline %</strong> is (1 − latest 3-week average ÷ normal) × 100.</li>
+            <li><strong>Revenue at risk</strong> is (normal weekly revenue − latest 3-week average) × 52.</li>
+            <li>Accounts with under 16 weeks of history are skipped.</li>
+            <li>An open signal is updated, never duplicated.</li>
+        </ul>
+
+        <h3>How it is built</h3>
+        <table>
+            <thead><tr><th scope="col">Step and piece</th><th scope="col">What it does</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Detect<span class="piece">Apex batch, built to run on a schedule</span></th><td>Checks each account against its normal level and creates a signal.</td></tr>
+                <tr><th scope="row">Assign<span class="piece">Flow</span></th><td>Gives the account owner a high-priority task, due in 3 days.</td></tr>
+                <tr><th scope="row">Show<span class="piece">Lightning web components</span></th><td>Ranked list, account page card and live scorecard.</td></tr>
+                <tr><th scope="row">Explain<span class="piece">Agentforce, Agent Script</span></th><td>Lists accounts to call, explains a drop and drafts outreach.</td></tr>
+                <tr><th scope="row">Share<span class="piece">Experience Cloud</span></th><td>This page: a hands-on version of the seller's app for visitors.</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Security</h3>
+        <ul>
+            <li>Sellers and the assistant only see records they can already access.</li>
+            <li>Public visitors get access to one Apex class and no objects or fields. That class takes no input, reads only accounts marked as sample data, returns no record IDs and never writes.</li>
+            <li>An automated test checks that other accounts never appear.</li>
+        </ul>
+
+        <h3>What testing the assistant caught</h3>
+        <p>Before publishing, a review of three drafts found two problems. Two of the three greeted the customer by the seller's name, and none of them ended with the "Draft only" reminder. The drafting rules only applied in one part of the assistant, so follow-up requests could skip them.</p>
+        <p>The rules now apply to every reply, and the account facts say clearly who the seller is. In 8 test conversations after the fix, two per flagged account, all 8 drafts followed the rules.</p>
+
+        <h3>How the public demo works</h3>
+        <ul>
+            <li><strong>Live from Salesforce:</strong> accounts, order history, flags, tasks and the starting scorecard. The sample data is from December 24, 2026.</li>
+            <li><strong>Only in your browser:</strong> marking an account contacted, stabilized or dismissed. The page replays your clicks using the same rules as the real scorecard.</li>
+            <li><strong>Recorded:</strong> the assistant's answers, shown word for word. A public chat would store visitors' messages.</li>
+        </ul>
+
+        <h3>How I would launch it</h3>
+        <ol>
+            <li>Test the rule against past lost customers: would it have caught them in time?</li>
+            <li>Pilot with a small group of sellers and a comparison group.</li>
+            <li>Tune the threshold if too many signals are false alarms.</li>
+            <li>Expand only if flagged accounts recover more often than the comparison group.</li>
+        </ol>
+
+        <h3>Run it yourself</h3>
+        <p>The code and setup steps are in the <a href="https://github.com/YukiSheikh/ProjectLab-FadeSignal" target="_blank" rel="noopener">GitHub repo</a>.</p>
+    </article>
+</template>

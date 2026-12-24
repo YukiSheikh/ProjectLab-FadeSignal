@@ -37,10 +37,6 @@ export default class FadeShowcase extends LightningElement {
         return !this.data && !this.error;
     }
 
-    get asOf() {
-        return asDate(this.data.asOf);
-    }
-
     get hasChanges() {
         return Object.keys(this.overrides).length > 0;
     }
@@ -140,6 +136,12 @@ export default class FadeShowcase extends LightningElement {
             const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             this.template.querySelector('.detail').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
         }
+    }
+
+    openReadme() {
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const about = this.template.querySelector('.about');
+        if (about) about.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
     }
 
     ask(event) {

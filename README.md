@@ -45,7 +45,7 @@ An account is flagged when its weekly orders stay **20% or more below its own 13
 | Assign | `Fade_Signal_Create_Seller_Task` (Flow) | Gives the account owner a high-priority task, due in 3 days |
 | Show | `fadeSignalList`, `fadeSignalCard`, `fadeScorecard` (LWC) | Ranked list, account page card, live scorecard |
 | Explain | `FadeSignal_Assistant` (Agentforce, Agent Script) | Lists accounts to call, explains a drop, drafts outreach |
-| Share | `fadeShowcase` (LWC) on an Experience Cloud site | A hands-on version of the seller's app for visitors |
+| Share | `fadeShowcase`, `fadeReadme` (LWC) on an Experience Cloud site | A hands-on version of the seller's app for visitors |
 
 ## Security
 
