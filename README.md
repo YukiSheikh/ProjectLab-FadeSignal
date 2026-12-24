@@ -14,6 +14,21 @@ A working prototype on Salesforce and Agentforce by Yuki Sheikh, built with AI-a
 
 A wholesale distributor notices when a customer cancels. It does not notice one who slowly orders less, because no single week looks alarming.
 
+## Who the customers are: B2B accounts
+
+Harborline sells to other businesses, such as hotels, restaurants and builders. Winning the first deal is the start. The value comes from the orders that follow, year after year.
+
+| Stage | In Salesforce | Team that usually leads | What they need to know |
+|---|---|---|---|
+| 1. A business shows interest | Lead | Marketing and sales development | Is this a good fit? |
+| 2. The lead qualifies | Lead converts to an Account, a Contact and an Opportunity | Sales | What do they need, and what is it worth? |
+| 3. The deal is won | Opportunity is Closed Won | Sales, then a handoff to the account owner | What did we agree to? |
+| **4. The customer keeps ordering** | **Account, for as long as they stay a customer** | **Account owner, with service and operations** | **Are they still ordering as they normally do?** |
+
+**FadeSignal works at stage 4.** An account can look healthy because the deal was won, while its orders slowly drop. New deals with the same customer are new Opportunities on the same Account, and the assistant includes the open ones when it explains a drop.
+
+Stages 1 to 3 are the business context. This prototype does not include lead or deal management.
+
 ## Product decisions
 
 | Decision | Why |
