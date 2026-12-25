@@ -3,6 +3,11 @@
 delete [SELECT Id FROM Case WHERE Account.AccountNumber LIKE 'FS-DEMO-%'];
 delete [SELECT Id FROM Account WHERE AccountNumber LIKE 'FS-DEMO-%'];
 
+// FadeSignal has its own record types, so its records stay apart from other apps in the org.
+Id accountType = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName().get('FadeSignal_Customer').getRecordTypeId();
+Id caseType = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('FadeSignal_Case').getRecordTypeId();
+Id dealType = Schema.SObjectType.Opportunity.getRecordTypeInfosByDeveloperName().get('FadeSignal_Deal').getRecordTypeId();
+
 // pattern, normal weekly order lines, average $ per line
 // 0 steady, 1 sharp drop (5 wks), 2 gradual slide, 3 short dip (2 wks, should NOT flag), 4 growing, 5 newer drop (3 wks)
 Map<String, List<Integer>> plan = new Map<String, List<Integer>>{
@@ -22,7 +27,7 @@ Map<String, List<Integer>> plan = new Map<String, List<Integer>>{
 List<Account> accts = new List<Account>();
 Integer num = 1;
 for (String n : plan.keySet()) {
-    accts.add(new Account(Name = n, AccountNumber = 'FS-DEMO-' + String.valueOf(num++).leftPad(2, '0'),
+    accts.add(new Account(RecordTypeId = accountType, Name = n, AccountNumber = 'FS-DEMO-' + String.valueOf(num++).leftPad(2, '0'),
         Type = 'Customer - Direct', Description = 'Fictional customer of the fictional company Harborline Supply.'));
 }
 insert accts;
@@ -53,14 +58,14 @@ insert rows;
 
 // Context for the briefs
 insert new List<Case>{
-    new Case(AccountId = byName.get('Alder Creek Builders'), Subject = 'Safety gear backordered three weeks in a row', Status = 'New', Origin = 'Phone', Priority = 'High'),
-    new Case(AccountId = byName.get('Tidewater Cafe Group'), Subject = 'Disputed small-order fees on two invoices', Status = 'Working', Origin = 'Email', Priority = 'Medium'),
-    new Case(AccountId = byName.get('Marlowe Street Hotels'), Subject = 'Wrong linens delivered to two locations', Status = 'New', Origin = 'Web', Priority = 'High')
+    new Case(RecordTypeId = caseType, AccountId = byName.get('Alder Creek Builders'), Subject = 'Safety gear backordered three weeks in a row', Status = 'New', Origin = 'Phone', Priority = 'High'),
+    new Case(RecordTypeId = caseType, AccountId = byName.get('Tidewater Cafe Group'), Subject = 'Disputed small-order fees on two invoices', Status = 'Working', Origin = 'Email', Priority = 'Medium'),
+    new Case(RecordTypeId = caseType, AccountId = byName.get('Marlowe Street Hotels'), Subject = 'Wrong linens delivered to two locations', Status = 'New', Origin = 'Web', Priority = 'High')
 };
 insert new List<Opportunity>{
-    new Opportunity(AccountId = byName.get('Alder Creek Builders'), Name = 'Annual supply agreement renewal', StageName = 'Negotiation/Review', Amount = 420000, CloseDate = Date.today().addDays(45)),
-    new Opportunity(AccountId = byName.get('Marlowe Street Hotels'), Name = 'New property opening order', StageName = 'Proposal/Price Quote', Amount = 185000, CloseDate = Date.today().addDays(30)),
-    new Opportunity(AccountId = byName.get('Fennel and Rye Kitchens'), Name = 'Spring menu equipment', StageName = 'Prospecting', Amount = 60000, CloseDate = Date.today().addDays(60))
+    new Opportunity(RecordTypeId = dealType, AccountId = byName.get('Alder Creek Builders'), Name = 'Annual supply agreement renewal', StageName = 'Negotiation/Review', Amount = 420000, CloseDate = Date.today().addDays(45)),
+    new Opportunity(RecordTypeId = dealType, AccountId = byName.get('Marlowe Street Hotels'), Name = 'New property opening order', StageName = 'Proposal/Price Quote', Amount = 185000, CloseDate = Date.today().addDays(30)),
+    new Opportunity(RecordTypeId = dealType, AccountId = byName.get('Fennel and Rye Kitchens'), Name = 'Spring menu equipment', StageName = 'Prospecting', Amount = 60000, CloseDate = Date.today().addDays(60))
 };
 insert new Task(WhatId = byName.get('Tidewater Cafe Group'), Subject = 'Quarterly check-in', Status = 'Completed', ActivityDate = Date.today().addDays(-66));
 

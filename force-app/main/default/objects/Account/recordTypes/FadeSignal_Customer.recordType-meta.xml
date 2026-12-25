@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>FadeSignal_Customer</fullName><active>true</active><description>A business customer in the FadeSignal app.</description><label>FadeSignal customer</label></RecordType>

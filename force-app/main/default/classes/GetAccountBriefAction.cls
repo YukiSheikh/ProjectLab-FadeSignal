@@ -35,12 +35,16 @@ public with sharing class GetAccountBriefAction {
 
     private static Id resolve(Request r) {
         if (String.isNotBlank(r.accountId)) {
-            try { return Id.valueOf(r.accountId.trim()); } catch (Exception e) { /* fall back to name */ }
+            try {
+                Id wanted = Id.valueOf(r.accountId.trim());
+                List<Account> known = [SELECT Id FROM Account WHERE Id = :wanted AND Id IN (SELECT Account__c FROM Order_Summary__c) WITH USER_MODE];
+                return known.isEmpty() ? null : known[0].Id;
+            } catch (Exception e) { /* fall back to name */ }
         }
         if (String.isBlank(r.accountName)) return null;
         String term = '%' + r.accountName.trim() + '%';
         List<Account> hits = [
-            SELECT Id FROM Account WHERE Name LIKE :term WITH USER_MODE
+            SELECT Id FROM Account WHERE Name LIKE :term AND Id IN (SELECT Account__c FROM Order_Summary__c) WITH USER_MODE
             ORDER BY LastModifiedDate DESC LIMIT 1
         ];
         return hits.isEmpty() ? null : hits[0].Id;

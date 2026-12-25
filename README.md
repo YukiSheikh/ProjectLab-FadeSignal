@@ -60,10 +60,21 @@ An account is flagged when its weekly orders stay **20% or more below its own 13
 | Assign | `Fade_Signal_Create_Seller_Task` (Flow) | Gives the account owner a high-priority task, due in 3 days |
 | Show | `fadeSignalList`, `fadeSignalCard`, `fadeScorecard` (LWC) | Ranked list, account page card, live scorecard |
 | Explain | `FadeSignal_Assistant` (Agentforce, Agent Script) | Lists accounts to call, explains a drop, drafts outreach |
+| Ask | `fadeAssistant`, `fadePanel` (LWC) | A chat on the home and account pages, and the Agentforce panel set to this agent |
 | Share | `fadeShowcase`, `fadeReadme` (LWC) on an Experience Cloud site | A hands-on version of the seller's app for visitors |
+
+## The assistant inside the app
+
+Sellers can ask the assistant from the home page or from an account page. On an account page it already knows which account is on screen, so "why is this one dropping?" works.
+
+Salesforce's own Agentforce panel starts on the first agent in the org. A small component in the app's bottom bar switches it to the FadeSignal Assistant when the app loads.
+
+The chat is for signed-in sellers only. The public demo shows recorded answers instead.
 
 ## Security
 
+- Accounts, cases and opportunities are private. FadeSignal has its own record types, and a sharing rule opens its accounts to the FadeSignal seller role only. Tests check that a seller never gets another app's accounts.
+- The seller permission set opens the FadeSignal app and its assistant, and no other app or agent.
 - Seller-facing Apex runs `with sharing` and in user mode, so sellers and the assistant only see records they can already access.
 - Public visitors get access to one Apex class and no objects or fields. That class takes no input, reads only accounts marked as sample data, returns no record IDs and never writes.
 - `FadeSignalShowcaseTests` checks that other accounts never appear.
@@ -80,6 +91,11 @@ The rules now apply to every reply, and the account facts say clearly who the se
 - **Only in the visitor's browser:** marking an account contacted, stabilized or dismissed. `scorecard.js` replays those clicks using the same rules as the Apex scorecard.
 - **Recorded:** the assistant's answers, shown word for word. A public chat would store visitors' messages.
 
+## Known limits
+
+- I have not chatted with the assistant while signed in as a seller. Sellers may need an Agentforce license that this free org has only one of.
+- The Agentforce panel opens and closes by itself in the first seconds after the app loads, while it switches agents.
+
 ## How I would launch it
 
 1. Test the rule against past lost customers: would it have caught them in time?
@@ -93,7 +109,7 @@ You need the Salesforce CLI and an org with Agentforce and Digital Experiences t
 
 ```bash
 sf org login web --alias fadesignal
-sf project deploy start --source-dir force-app/main/default/objects --source-dir force-app/main/default/classes --target-org fadesignal
+sf project deploy start --source-dir force-app/main/default/objects --source-dir force-app/main/default/classes --source-dir force-app/main/default/roles --target-org fadesignal
 sf agent publish authoring-bundle --api-name FadeSignal_Assistant --target-org fadesignal
 sf agent activate --api-name FadeSignal_Assistant --version 1 --target-org fadesignal
 sf project deploy start --source-dir force-app/main/default/lwc --source-dir force-app/main/default/tabs --source-dir force-app/main/default/flexipages --source-dir force-app/main/default/flows --source-dir force-app/main/default/applications --source-dir force-app/main/default/permissionsets --target-org fadesignal
@@ -103,5 +119,13 @@ sf apex run test --test-level RunLocalTests --wait 10 --target-org fadesignal
 ```
 
 Then open **App Launcher → FadeSignal**.
+
+To limit sellers to FadeSignal records, set Account, Case and Opportunity to **Private** in Setup > Sharing Settings, then deploy the sharing rule and give your sellers the `FadeSignal Seller` role:
+
+```bash
+sf project deploy start --source-dir force-app/main/default/sharingRules --target-org fadesignal
+```
+
+I have not tested a full install in a new org.
 
 The public page is in `digitalExperiences/site/FadeSignal1`. To use it, first create a site named `FadeSignal` from the Build Your Own (LWR) template, deploy that folder, and assign `FadeSignal_Public_Visitor` to the site's guest user.

@@ -41,6 +41,12 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentName>fadeAssistant</componentName>
+                <identifier>c_fadeAssistant</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
                 <componentName>force:relatedListContainer</componentName>
                 <identifier>force_relatedListContainer</identifier>
             </componentInstance>

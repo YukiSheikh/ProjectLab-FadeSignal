@@ -5,6 +5,8 @@
         <enabled>true</enabled>
     </agentAccesses>
     <applicationVisibilities><application>FadeSignal</application><visible>true</visible></applicationVisibilities>
+    <classAccesses><apexClass>FadePanelAgent</apexClass><enabled>true</enabled></classAccesses>
+    <classAccesses><apexClass>FadeAssistantChat</apexClass><enabled>true</enabled></classAccesses>
     <classAccesses><apexClass>FadeDetector</apexClass><enabled>true</enabled></classAccesses>
     <classAccesses><apexClass>FadeSignalService</apexClass><enabled>true</enabled></classAccesses>
     <classAccesses><apexClass>GetAccountBriefAction</apexClass><enabled>true</enabled></classAccesses>
@@ -12,7 +14,9 @@
     <classAccesses><apexClass>FadeScorecardService</apexClass><enabled>true</enabled></classAccesses>
     <classAccesses><apexClass>FadeSignalShowcase</apexClass><enabled>true</enabled></classAccesses>
     <description>Access to the Harborline Supply demo app, FadeSignal objects and Apex.</description>
-    <fieldPermissions><editable>true</editable><field>Order_Summary__c.Volume__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Task.ActivityDate</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Task.WhatId</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Case.AccountId</field><readable>true</readable></fieldPermissions><fieldPermissions><editable>false</editable><field>Case.Subject</field><readable>true</readable></fieldPermissions><fieldPermissions><editable>false</editable><field>Opportunity.AccountId</field><readable>true</readable></fieldPermissions><fieldPermissions><editable>false</editable><field>Opportunity.Amount</field><readable>true</readable></fieldPermissions><fieldPermissions><editable>false</editable><field>Account.AccountNumber</field><readable>true</readable></fieldPermissions><fieldPermissions><editable>true</editable><field>Order_Summary__c.Volume__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Order_Summary__c.Revenue__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Fade_Signal__c.Contacted_On__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Fade_Signal__c.Decline_Pct__c</field><readable>true</readable></fieldPermissions>
@@ -25,11 +29,12 @@
     <fieldPermissions><editable>true</editable><field>Fade_Signal__c.Status__c</field><readable>true</readable></fieldPermissions>
     <hasActivationRequired>false</hasActivationRequired>
     <label>FadeSignal User</label>
-    <objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Account</object><viewAllRecords>false</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Case</object><viewAllRecords>false</viewAllRecords></objectPermissions><objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Opportunity</object><viewAllRecords>false</viewAllRecords></objectPermissions><objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Account</object><viewAllRecords>false</viewAllRecords></objectPermissions>
     <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Order_Summary__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
     <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Fade_Signal__c</object><viewAllRecords>false</viewAllRecords></objectPermissions>
-    <tabSettings><tab>FadeSignal_Home</tab><visibility>Visible</visibility></tabSettings>
+    <recordTypeVisibilities><recordType>Account.FadeSignal_Customer</recordType><visible>true</visible></recordTypeVisibilities><recordTypeVisibilities><recordType>Case.FadeSignal_Case</recordType><visible>true</visible></recordTypeVisibilities><recordTypeVisibilities><recordType>Opportunity.FadeSignal_Deal</recordType><visible>true</visible></recordTypeVisibilities><tabSettings><tab>FadeSignal_Home</tab><visibility>Visible</visibility></tabSettings>
     <tabSettings><tab>Fading_Accounts</tab><visibility>Visible</visibility></tabSettings>
     <tabSettings><tab>Fade_Signal__c</tab><visibility>Visible</visibility></tabSettings>
     <tabSettings><tab>Order_Summary__c</tab><visibility>Visible</visibility></tabSettings>
+    <userPermissions><enabled>true</enabled><name>ActivitiesAccess</name></userPermissions>
 </PermissionSet>

@@ -52,12 +52,18 @@
                 <tr><th scope="row">Assign<span class="piece">Flow</span></th><td>Gives the account owner a high-priority task, due in 3 days.</td></tr>
                 <tr><th scope="row">Show<span class="piece">Lightning web components</span></th><td>Ranked list, account page card and live scorecard.</td></tr>
                 <tr><th scope="row">Explain<span class="piece">Agentforce, Agent Script</span></th><td>Lists accounts to call, explains a drop and drafts outreach.</td></tr>
+                <tr><th scope="row">Ask<span class="piece">Lightning web components</span></th><td>A chat on the home and account pages, and the Agentforce panel set to this agent.</td></tr>
                 <tr><th scope="row">Share<span class="piece">Experience Cloud</span></th><td>This page: a hands-on version of the seller's app for visitors.</td></tr>
             </tbody>
         </table>
 
+        <h3>The assistant inside the app</h3>
+        <p>Sellers can ask the assistant from the home page or from an account page. On an account page it already knows which account is on screen.</p>
+        <p>The chat is for signed-in sellers only. This public page shows recorded answers instead.</p>
+
         <h3>Security</h3>
         <ul>
+            <li>FadeSignal has its own record types, and its accounts are shared with the FadeSignal seller role only. Tests check that a seller never gets another app's accounts.</li>
             <li>Sellers and the assistant only see records they can already access.</li>
             <li>Public visitors get access to one Apex class and no objects or fields. That class takes no input, reads only accounts marked as sample data, returns no record IDs and never writes.</li>
             <li>An automated test checks that other accounts never appear.</li>
@@ -73,6 +79,9 @@
             <li><strong>Only in your browser:</strong> marking an account contacted, stabilized or dismissed. The page replays your clicks using the same rules as the real scorecard.</li>
             <li><strong>Recorded:</strong> the assistant's answers, shown word for word. A public chat would store visitors' messages.</li>
         </ul>
+
+        <h3>Known limits</h3>
+        <p>I have not chatted with the assistant while signed in as a seller. Sellers may need an Agentforce license that this free org has only one of.</p>
 
         <h3>How I would launch it</h3>
         <ol>
